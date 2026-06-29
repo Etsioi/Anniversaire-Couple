@@ -281,7 +281,8 @@ messageForm.addEventListener("submit", (event) => {
 
   const title = titleInput.value.trim();
   const text = textInput.value.trim();
-  const signature = signatureInput.value.trim();
+  const signature = signatureInput ? signatureInput.value.trim() : "";
+
 
   if (!title || !text) return;
 
