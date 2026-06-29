@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff7aa8" />
+  <title>Anniversaire de couple ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-hearts" aria-hidden="true"></div>
+  <div class="magic-stars" aria-hidden="true"></div>
+
+  <main class="app">
+    <!-- Page de création du lien -->
+    <section id="creatorPage" class="panel creator-page">
+      <p class="eyebrow">Créer une surprise</p>
+
+      <h1>Prépare ton message ❤️</h1>
+
+      <p class="intro">
+        Écris un gros titre et ton texte. Le site générera un lien codé :
+        le message ne sera affiché qu'après avoir éteint toutes les bougies.
+      </p>
+
+      <form id="messageForm" class="form">
+        <label for="titleInput">Titre</label>
+        <input
+          id="titleInput"
+          type="text"
+          maxlength="80"
+          placeholder="Ex : Joyeux anniversaire pour nos 50 ans d'amour"
+          required
+        />
+
+        <label for="textInput">Message</label>
+        <textarea
+          id="textInput"
+          rows="8"
+          maxlength="1800"
+          placeholder="Écris ton message ici..."
+          required
+        ></textarea>
+
+        <button class="button" type="submit">
+          Générer le lien magique
+        </button>
+      </form>
+
+      <div id="linkBox" class="link-box hidden">
+        <p class="link-title">Ton lien est prêt ✨</p>
+
+        <div class="link-row">
+          <input id="generatedLink" type="text" readonly />
+          <button id="copyBtn" class="button small" type="button">
+            Copier
+          </button>
+        </div>
+
+        <a id="openLink" class="open-link" href="#">
+          Ouvrir la surprise
+        </a>
+      </div>
+    </section>
+
+    <!-- Page d'introduction -->
+    <section id="introPage" class="panel intro-page hidden">
+      <p class="eyebrow">Pour toi</p>
+
+      <h1>J’ai une petite surprise ❤️</h1>
+
+      <button id="openSurpriseBtn" class="button intro-button" type="button">
+        Ouvrir la surprise
+      </button>
+    </section>
+
+    <!-- Page surprise -->
+    <section id="surprisePage" class="panel surprise-page hidden">
+      <p class="eyebrow">Une surprise pour toi</p>
+
+      <h1 class="main-title">Souffle les bougies… avec tes clics 🕯️</h1>
+
+      <p id="hint" class="hint">
+        Clique sur chaque bougie pour l'éteindre.
+      </p>
+
+      <div class="cake-stage" aria-label="Gâteau d'anniversaire avec cinq bougies">
+        <div class="cake">
+          <div class="candles" id="candles">
+            <button class="candle" type="button" aria-label="Éteindre la bougie 1">
+              <span class="wick"></span>
+              <span class="flame"></span>
+            </button>
+
+            <button class="candle" type="button" aria-label="Éteindre la bougie 2">
+              <span class="wick"></span>
+              <span class="flame"></span>
+            </button>
+
+            <button class="candle" type="button" aria-label="Éteindre la bougie 3">
+              <span class="wick"></span>
+              <span class="flame"></span>
+            </button>
+
+            <button class="candle" type="button" aria-label="Éteindre la bougie 4">
+              <span class="wick"></span>
+              <span class="flame"></span>
+            </button>
+
+            <button class="candle" type="button" aria-label="Éteindre la bougie 5">
+              <span class="wick"></span>
+              <span class="flame"></span>
+            </button>
+          </div>
+
+          <div class="top-decoration">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+
+          <div class="icing"></div>
+
+          <div class="cake-layer layer-1"></div>
+          <div class="cream-line cream-1"></div>
+
+          <div class="cake-layer layer-2"></div>
+          <div class="cream-line cream-2"></div>
+
+          <div class="cake-layer layer-3"></div>
+
+          <div class="plate"></div>
+        </div>
+      </div>
+
+      <article id="revealedMessage" class="revealed-message hidden" aria-live="polite">
+        <div class="message-card">
+          <div class="message-card-glow" aria-hidden="true"></div>
+          <h2 id="revealedTitle"></h2>
+          <p id="revealedText"></p>
+          <p id="revealedSignature" class="revealed-signature hidden"></p>
+        </div>
+      </article>
+
+      <a class="create-another" href="./">
+        Créer un autre lien
+      </a>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
